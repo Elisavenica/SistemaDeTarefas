@@ -18,10 +18,10 @@ namespace SistemaDeTarefas
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
 
-            builder.Services.AddEntityFrameworkSqlServer()
-                .AddDbContext<SistemaTarefasDBContex>(
-                    options => options.UseSqlServer(builder.Configuration.GetConnectionString("Database"))
-                );
+            builder.Services.AddDbContext<SistemaTarefasDBContex>(options =>
+            options.UseSqlServer(builder.Configuration.GetConnectionString("Database")));
+
+             
 
             builder.Services.AddScoped<IUsuarioRepositorio, UsuarioRepositorio>();
 
