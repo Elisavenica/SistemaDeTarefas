@@ -1,4 +1,5 @@
 ﻿namespace SistemaDeTarefas.Models
+
 {
     public class UsuarioModel
     {

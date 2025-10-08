@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using SistemaDeTarefas.Models;
 using SistemaDeTarefas.Repositorios.Interfaces;
 
@@ -25,7 +24,7 @@ namespace SistemaDeTarefas.Controllers
         [HttpGet("{id}")]
         public async Task<ActionResult<UsuarioModel>> BuscarPorId(int id)
         {
-            UsuarioModel usuario = await _usuarioRepositorio.BuscarPorId(id );
+            UsuarioModel usuario = await _usuarioRepositorio.BuscarPorId(id);
             return Ok(usuario);
         }
         [HttpPost]
@@ -35,5 +34,24 @@ namespace SistemaDeTarefas.Controllers
 
             return Ok(usuario);
         }
+
+        [HttpPut("{id}")]
+        public async Task<ActionResult<UsuarioModel>> Atualizar([FromBody] UsuarioModel usuarioModel, int id)
+        {
+            usuarioModel.Id = id;
+            UsuarioModel usuario = await _usuarioRepositorio.Atualizar(usuarioModel, id);
+            return Ok(usuario);
+        }
+        [HttpDelete("{id}")]
+        public async Task<ActionResult<UsuarioModel>> Apagar(int id)
+        {
+             bool apagado = await _usuarioRepositorio.Apagar(id);
+            return Ok(apagado);
+        }
+
     }
+
 }
+
+
+

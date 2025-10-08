@@ -44,7 +44,7 @@ namespace SistemaDeTarefas.Repositorios
 
             return usuarioPorId;
         }
-        public async Task<UsuarioModel> Apagar(int id)
+        public async Task<bool> Apagar(int id)
         {
             UsuarioModel usuarioPorId = await BuscarPorId(id);
 
@@ -54,7 +54,7 @@ namespace SistemaDeTarefas.Repositorios
             }
             _dbcontext.Usuarios.Remove(usuarioPorId);
             await _dbcontext.SaveChangesAsync();
-            return usuarioPorId;
+            return true;
         }
 
     }
