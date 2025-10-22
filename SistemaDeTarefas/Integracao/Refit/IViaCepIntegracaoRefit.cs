@@ -1,0 +1,12 @@
+﻿using Refit;
+using SistemaDeTarefas.Integracao.Response;
+
+namespace SistemaDeTarefas.Integracao.Refit
+{
+    public interface IViaCepIntegracaoRefit
+    {
+        [Get("/ws/{cep}/json")] // ✅ termina com barra
+        Task<ApiResponse<ViaCepResponse>> ObterDadosViaCep(string cep);
+
+    }
+}
